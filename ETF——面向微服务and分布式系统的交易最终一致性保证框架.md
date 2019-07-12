@@ -42,6 +42,6 @@ ETF——Elastic Transaction Framework 通过（为那些无法享受ACID事务�
  * 6、释放交易并发所：etfLock.unlock()；
 
 延期交易重试、交易查询
-方案1：RabbitMQ的dead letter队列；比较可靠；
-方案2：redis的expire event；据说由于redis的惰性清理策略，当到期的key过多时，无法保证所有的都能及时清除和回调；
+* 方案1：RabbitMQ的dead letter队列；比较可靠；
+* 方案2：redis的expire event；据说由于redis的惰性清理策略，当到期的key过多时，无法保证所有的都能及时清除和回调；
 暂时不引入新的消息队列依赖，继续使用redis实现。
